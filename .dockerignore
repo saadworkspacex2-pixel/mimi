@@ -1,0 +1,12 @@
+node_modules
+dist
+data
+.git
+.gitignore
+*.log
+preview-*.png
+uploads/*.tmp
+.env
+.env.*
+!.env.example
+watch.mjs

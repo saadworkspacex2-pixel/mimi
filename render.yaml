@@ -1,0 +1,19 @@
+# Render blueprint. With Postgres behind it there is no disk to buy: the free
+# plan keeps the diary, because nothing lives on the filesystem.
+services:
+  - type: web
+    name: ami-tumi
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOUSE_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false

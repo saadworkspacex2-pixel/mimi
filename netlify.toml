@@ -1,0 +1,38 @@
+# One site, both halves: the story at /, the house at /app/, the data behind /api.
+# Deploy with the Netlify CLI (functions need a real deploy, not a drag and drop):
+#   npx netlify deploy --build --prod
+[build]
+  command = "npm run build:netlify"
+  publish = "netlify-build"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["uploads/**", "story/**"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/media/*"
+  to = "/.netlify/functions/api/media/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/story"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/app/*"
+  to = "/app/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
